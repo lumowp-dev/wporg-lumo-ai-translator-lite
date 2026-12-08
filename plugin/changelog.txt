@@ -1,0 +1,22 @@
+= Changelog =
+
+All notable changes are documented in this file.
+
+= 1.0.5 =
+
+* Security - The WPML translator account is created only from wp-admin by an administrator, never from a public page request.
+* Changed - Admin CSS and JavaScript now load through WordPress enqueue functions instead of inline tags.
+* Changed - The paid-edition pointer stays on the dashboard and the Full edition tab; it is no longer repeated on Settings.
+* Changed - Directory name is now Auto AI Translator For WPML - Use Your Own API For Better Translation.
+
+= 1.0.4 =
+
+* Improved - Full edition comparison: icons, status labels, and a vertically aligned hero so it is clearer what this plugin already does and what the paid edition adds.
+
+= 1.0.1 =
+
+* Added - Full edition tab with a side-by-side comparison of what this plugin already does and what the paid edition adds (bulk tools, extra providers, SEO metadata and per-type instructions).
+
+= 1.0.0 =
+
+* First release of the Lite edition: WPML translation service, background queue with chunking and resume, per-job logs, single title and post re-translation, statistics, cron setup, and global custom instructions.

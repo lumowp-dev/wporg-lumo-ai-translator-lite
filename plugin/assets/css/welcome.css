@@ -1,0 +1,266 @@
+/**
+ * Lumo AI Translator - Welcome Page Styles
+ * First-time installation welcome screen
+ * 
+ * @package Lumo_AI_Translator
+ * @since 3.9.7
+ */
+
+/* ========================================
+   WELCOME PAGE
+   ======================================== */
+.lumo-welcome-wrap {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #fdf2f8 50%, #fff1f7 100%);
+    padding: 40px;
+    margin-left: -20px;
+}
+
+.lumo-welcome-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    min-height: calc(100vh - 180px);
+}
+
+.lumo-welcome-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.lumo-welcome-header {
+    margin-bottom: 40px;
+}
+
+.lumo-welcome-badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: #fce7f3;
+    color: #db2777;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.lumo-welcome-title {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+}
+
+.lumo-welcome-subtitle {
+    font-size: 18px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.lumo-welcome-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.lumo-feature-item {
+    display: flex;
+    gap: 14px;
+    padding: 16px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
+
+.lumo-feature-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.lumo-feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.lumo-feature-icon .dashicons {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+    color: white;
+}
+
+.lumo-feature-icon-purple {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+}
+
+.lumo-feature-icon-green {
+    background: linear-gradient(135deg, #22c55e, #10b981);
+}
+
+.lumo-feature-icon-blue {
+    background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+}
+
+.lumo-feature-icon-orange {
+    background: linear-gradient(135deg, #f97316, #fb923c);
+}
+
+.lumo-feature-icon-pink {
+    background: linear-gradient(135deg, #ec4899, #f472b6);
+}
+
+.lumo-feature-icon-cyan {
+    background: linear-gradient(135deg, #06b6d4, #22d3ee);
+}
+
+.lumo-feature-text h3 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 4px 0;
+}
+
+.lumo-feature-text p {
+    font-size: 13px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.lumo-welcome-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.lumo-welcome-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.lumo-welcome-btn-primary {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: white;
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35);
+}
+
+.lumo-welcome-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45);
+    color: white;
+}
+
+.lumo-welcome-btn-primary .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.lumo-welcome-btn-secondary {
+    background: white;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.lumo-welcome-btn-secondary:hover {
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.lumo-welcome-image {
+    flex: 1;
+    max-width: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lumo-welcome-image img {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 20px 40px rgba(236, 72, 153, 0.15));
+    animation: lumo-mascot-float 4s ease-in-out infinite;
+}
+
+@keyframes lumo-mascot-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.lumo-welcome-footer {
+    text-align: center;
+    padding-top: 40px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.lumo-welcome-footer a {
+    color: #ec4899;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.lumo-welcome-footer a:hover {
+    text-decoration: underline;
+}
+
+.lumo-heart-icon {
+    color: #ef4444;
+    animation: lumo-heartbeat 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes lumo-heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .lumo-welcome-container {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    
+    .lumo-welcome-content {
+        max-width: 100%;
+    }
+    
+    .lumo-welcome-features {
+        grid-template-columns: 1fr;
+    }
+    
+    .lumo-feature-item {
+        text-align: left;
+    }
+    
+    .lumo-welcome-actions {
+        justify-content: center;
+    }
+    
+    .lumo-welcome-image {
+        max-width: 350px;
+    }
+}

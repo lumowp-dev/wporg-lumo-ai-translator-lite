@@ -1,0 +1,479 @@
+/**
+ * Lumo AI Translator - Critical CSS Fixes
+ * Layout fixes and overrides for WordPress admin
+ * @since 2.7.0
+ */
+
+/* ========================================
+   WORDPRESS ADMIN NOTICES - CRITICAL FIX
+   Keep other plugin notices outside our UI
+   ======================================== */
+.lumo-ai-translator-lite-wrap .lumo-admin-notices-wrapper {
+    margin: 10px 10px 0 0;
+    padding: 0;
+    min-height: 0;
+}
+
+.lumo-ai-translator-lite-wrap .lumo-admin-notices-wrapper:empty {
+    display: none;
+}
+
+.lumo-ai-translator-lite-wrap .lumo-admin-notices-wrapper h1 {
+    display: none !important;
+}
+
+/* Style WordPress notices inside our container */
+.lumo-ai-translator-lite-wrap .lumo-admin-notices-wrapper .notice,
+.lumo-ai-translator-lite-wrap .lumo-admin-notices-wrapper .updated,
+.lumo-ai-translator-lite-wrap .lumo-admin-notices-wrapper .error,
+.lumo-ai-translator-lite-wrap .lumo-admin-notices-wrapper .warning,
+.lumo-ai-translator-lite-wrap .lumo-admin-notices-wrapper div[class*="notice"] {
+    margin: 5px 0 10px 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Hide notices that appear inside our main UI elements */
+.lumo-ai-translator-lite-wrap .lumo-header-banner .notice,
+.lumo-ai-translator-lite-wrap .lumo-header-banner .updated,
+.lumo-ai-translator-lite-wrap .lumo-header-banner .error,
+.lumo-ai-translator-lite-wrap .lumo-header-banner .warning,
+.lumo-ai-translator-lite-wrap .lumo-header-content .notice,
+.lumo-ai-translator-lite-wrap .lumo-header-content .updated,
+.lumo-ai-translator-lite-wrap .lumo-header-content .error,
+.lumo-ai-translator-lite-wrap .lumo-admin-container > .notice,
+.lumo-ai-translator-lite-wrap .lumo-admin-container > .updated,
+.lumo-ai-translator-lite-wrap .lumo-admin-container > .error,
+.lumo-ai-translator-lite-wrap .lumo-nav-rail .notice,
+.lumo-ai-translator-lite-wrap .lumo-nav-rail .updated,
+.lumo-ai-translator-lite-wrap .lumo-nav-rail .error {
+    display: none !important;
+}
+
+/* Ensure notices don't break layout */
+.lumo-header-banner > .notice,
+.lumo-header-banner > .updated,
+.lumo-header-banner > .error,
+.lumo-header-content > .notice,
+.lumo-header-content > .updated,
+.lumo-header-content > .error,
+.lumo-nav-rail > .notice,
+.lumo-nav-rail > .updated,
+.lumo-nav-rail > .error {
+    display: none !important;
+}
+
+/* Fix WordPress admin bar offset */
+body.lumo-ai-translator-lite-admin {
+    margin-top: 0 !important;
+}
+
+/* Header title: extra-bold (wp-admin h1 defaults can lighten nested titles) */
+.lumo-ai-translator-lite-wrap h1.lumo-plugin-title {
+    font-weight: 900 !important;
+}
+
+/* Header positioning */
+.lumo-ai-translator-lite-wrap .lumo-header-banner {
+    position: relative !important;
+    top: 0 !important;
+    margin: 35px auto 8px !important;
+    width: calc(100% - 20px) !important;
+    overflow: visible !important;
+    z-index: 10;
+}
+
+/* Admin container layout fix */
+.lumo-ai-translator-lite-wrap .lumo-admin-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 0;
+}
+
+/* Navigation Rail - Stick to top after header */
+.lumo-ai-translator-lite-wrap .lumo-nav-rail {
+    position: sticky !important;
+    top: 2px !important;
+    height: calc(100vh - 32px);
+    max-height: calc(100vh - 32px);
+    min-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: var(--lumo-space-4) 0 !important;
+    margin: 0 !important;
+}
+
+/* Stacked layout: the rail sits above the content, so it must not stick or claim the viewport height */
+@media (max-width: 1024px) {
+    .lumo-ai-translator-lite-wrap .lumo-nav-rail {
+        position: static !important;
+        height: auto;
+        max-height: none;
+        min-height: 0;
+        overflow-y: visible;
+    }
+}
+
+/* Navigation items padding */
+.lumo-ai-translator-lite-wrap .lumo-nav-item {
+    padding: 10px var(--lumo-space-4);
+    margin: 0 12px 3px;
+}
+
+.lumo-ai-translator-lite-wrap .lumo-nav-item--full {
+    margin-top: 14px;
+}
+
+/* Main content should take remaining space */
+.lumo-ai-translator-lite-wrap .lumo-main-content {
+    flex: 1;
+    min-width: 0;
+    background: var(--lumo-neutral-50);
+}
+
+/* Page header within main content */
+.lumo-ai-translator-lite-wrap .lumo-page-header {
+    margin: 0;
+    padding: 24px 32px;
+}
+
+/* Tab content */
+.lumo-ai-translator-lite-wrap .lumo-tab-content {
+    padding: 20px;
+    min-height: 500px;
+    background: var(--lumo-neutral-50);
+}
+
+/* Page header inside main content */
+.lumo-ai-translator-lite-wrap .lumo-page-header {
+    background: white;
+    padding: 20px;
+    border-bottom: 1px solid var(--lumo-neutral-200);
+    margin: 0;
+}
+
+/* Cards styling */
+.lumo-ai-translator-lite-wrap .lumo-card {
+    background: white;
+    border: 1px solid var(--lumo-neutral-200);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.lumo-ai-translator-lite-wrap .lumo-card-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--lumo-neutral-200);
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.lumo-ai-translator-lite-wrap .lumo-card-body {
+    padding: 20px;
+}
+
+/* Ensure proper spacing */
+.lumo-ai-translator-lite-wrap .wrap {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Override WordPress defaults */
+.toplevel_page_lumo-ai-translator-lite #wpbody-content {
+    padding-bottom: 0;
+}
+
+.toplevel_page_lumo-ai-translator-lite .wrap {
+    margin: 0;
+}
+
+/* Content section padding */
+.lumo-ai-translator-lite-wrap .lumo-content-section {
+    padding: 20px;
+}
+
+/* Section header styles */
+.lumo-ai-translator-lite-wrap .lumo-section-header h2 {
+    font-family: var(--lumo-font-title);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--lumo-neutral-800);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lumo-ai-translator-lite-wrap .lumo-section-header h2 .dashicons {
+    color: var(--lumo-primary-500);
+}
+
+/* ========================================
+   LOG TOOLBAR & ENHANCED LOGS
+   ======================================== */
+.lumo-log-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 8px 8px 0 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.lumo-log-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.lumo-log-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lumo-log-filter {
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 12px;
+    background: white;
+    color: #374151;
+    cursor: pointer;
+}
+
+.lumo-log-filter:hover {
+    border-color: #9ca3af;
+}
+
+.lumo-log-count {
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 500;
+    background: #e5e7eb;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.lumo-log-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: white;
+    color: #6b7280;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.lumo-log-btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+    color: #374151;
+}
+
+.lumo-log-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.lumo-log-btn.lumo-log-copy:hover {
+    background: #dbeafe;
+    border-color: #3b82f6;
+    color: #1d4ed8;
+}
+
+.lumo-log-btn.lumo-log-export:hover {
+    background: #d1fae5;
+    border-color: #10b981;
+    color: #059669;
+}
+
+.lumo-log-btn.lumo-log-clear:hover {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #dc2626;
+}
+
+.lumo-log-btn.lumo-log-refresh:hover {
+    background: #fce7f3;
+    border-color: #ec4899;
+    color: #db2777;
+}
+
+/* Log entries container */
+.lumo-log-entries {
+    max-height: 500px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    padding: 12px 16px;
+}
+
+/* Enhanced log entry styles */
+.lumo-log-entry {
+    display: flex;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: #fafafa;
+    border-left: 3px solid #d1d5db;
+    transition: all 0.15s ease;
+}
+
+.lumo-log-entry:hover {
+    background: #f3f4f6;
+}
+
+.lumo-log-entry:last-child {
+    margin-bottom: 0;
+}
+
+.lumo-log-entry.type-info {
+    border-left-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.lumo-log-entry.type-success {
+    border-left-color: #10b981;
+    background: #ecfdf5;
+}
+
+.lumo-log-entry.type-warning {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.lumo-log-entry.type-error {
+    border-left-color: #ef4444;
+    background: #fef2f2;
+}
+
+.lumo-log-entry.type-progress {
+    border-left-color: #be185d;
+    background: #fdf2f8;
+}
+
+.lumo-log-icon {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(0,0,0,0.08);
+    flex-shrink: 0;
+    min-width: 36px;
+    text-align: center;
+}
+
+.type-info .lumo-log-icon { color: #1d4ed8; background: #dbeafe; }
+.type-success .lumo-log-icon { color: #059669; background: #d1fae5; }
+.type-warning .lumo-log-icon { color: #d97706; background: #fef3c7; }
+.type-error .lumo-log-icon { color: #dc2626; background: #fee2e2; }
+.type-progress .lumo-log-icon { color: #9d174d; background: #fce7f3; }
+
+.lumo-log-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.lumo-log-message {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1f2937;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.lumo-log-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.lumo-log-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.lumo-log-step {
+    background: #e5e7eb;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.lumo-log-progress {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.lumo-log-duration {
+    color: #9ca3af;
+}
+
+.lumo-log-time {
+    color: #9ca3af;
+}
+
+/* Loading state */
+.lumo-logs-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 40px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* New log animation */
+.lumo-log-entry.lumo-log-new {
+    animation: lumo-log-slide-in 0.3s ease-out;
+    background: rgba(236, 72, 153, 0.15) !important;
+}
+
+@keyframes lumo-log-slide-in {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Job logs container adjustments */
+.lumo-job-logs {
+    max-height: none !important;
+    overflow: visible;
+    padding: 0 !important;
+    background: white;
+    border-radius: 0 0 8px 8px;
+}
+
+/* Settings: connection test message colors (panel layout lives in admin-modern.css) */
+.lumo-ai-translator-lite-wrap .lumo-connection-test-result.success {
+    color: #065f46;
+}
+
+.lumo-ai-translator-lite-wrap .lumo-connection-test-result.error {
+    color: #991b1b;
+}
+

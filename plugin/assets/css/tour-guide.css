@@ -1,0 +1,542 @@
+/**
+ * Lumo AI Translator - Tour Guide Styles
+ * Documentation modal and step-by-step guide
+ * 
+ * @package Lumo_AI_Translator
+ * @version 1.0.0
+ */
+
+/* Modal Overlay */
+.lumo-tour-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 999999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lumo-tour-overlay.active {
+    display: flex;
+}
+
+/* Modal Container */
+.lumo-tour-modal {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    animation: lumoTourSlideIn 0.3s ease;
+}
+
+@keyframes lumoTourSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Modal Header */
+.lumo-tour-header {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: white;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.lumo-tour-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff !important;
+}
+
+.lumo-tour-header h2 .dashicons {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+}
+
+.lumo-tour-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.lumo-tour-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Modal Body */
+.lumo-tour-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Sidebar Navigation */
+.lumo-tour-sidebar {
+    width: 220px;
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.lumo-tour-nav {
+    padding: 12px;
+}
+
+.lumo-tour-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #475569;
+    transition: all 0.2s;
+    margin-bottom: 4px;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+}
+
+.lumo-tour-nav-item:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.lumo-tour-nav-item.active {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: white;
+}
+
+.lumo-tour-nav-item .dashicons {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+.lumo-tour-nav-item .lumo-step-num {
+    width: 22px;
+    height: 22px;
+    background: #cbd5e1;
+    color: #475569;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.lumo-tour-nav-item.active .lumo-step-num {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+.lumo-tour-nav-item.completed .lumo-step-num {
+    background: #22c55e;
+    color: white;
+}
+
+/* Content Area */
+.lumo-tour-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.lumo-tour-step {
+    display: none;
+}
+
+.lumo-tour-step.active {
+    display: block;
+    animation: lumoFadeIn 0.3s ease;
+}
+
+@keyframes lumoFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.lumo-tour-step h3 {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lumo-tour-step h3 .dashicons {
+    color: #475569;
+}
+
+.lumo-tour-step p {
+    margin: 0 0 16px 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Requirements List */
+.lumo-tour-requirements {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+
+.lumo-tour-requirements h4 {
+    margin: 0 0 12px 0;
+    color: #92400e;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.lumo-tour-requirements ul {
+    margin: 0;
+    padding: 0 0 0 24px;
+}
+
+.lumo-tour-requirements li {
+    color: #78350f;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.lumo-tour-requirements li:last-child {
+    margin-bottom: 0;
+}
+
+/* Image Container */
+.lumo-tour-image {
+    margin: 20px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.lumo-tour-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.lumo-tour-image-caption {
+    background: #f8fafc;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Steps List */
+.lumo-tour-steps-list {
+    margin: 16px 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: tour-step;
+}
+
+.lumo-tour-steps-list li {
+    position: relative;
+    padding: 12px 0 12px 48px;
+    border-bottom: 1px solid #e2e8f0;
+    counter-increment: tour-step;
+}
+
+.lumo-tour-steps-list li:last-child {
+    border-bottom: none;
+}
+
+.lumo-tour-steps-list li::before {
+    content: counter(tour-step);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 32px;
+    height: 32px;
+    background: #334155;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.lumo-tour-steps-list li strong {
+    display: block;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.lumo-tour-steps-list li span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Info Box */
+.lumo-tour-info {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+}
+
+.lumo-tour-info .dashicons {
+    color: #2563eb;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.lumo-tour-info p {
+    margin: 0;
+    font-size: 13px;
+    color: #1e40af;
+}
+
+/* Success Box */
+.lumo-tour-success {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+}
+
+.lumo-tour-success .dashicons {
+    color: #16a34a;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.lumo-tour-success p {
+    margin: 0;
+    font-size: 13px;
+    color: #166534;
+}
+
+/* Warning Box */
+.lumo-tour-warning {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: flex;
+    gap: 12px;
+}
+
+.lumo-tour-warning .dashicons {
+    color: #d97706;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.lumo-tour-warning p {
+    margin: 0;
+    font-size: 13px;
+    color: #92400e;
+}
+
+/* Feature Grid */
+.lumo-tour-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.lumo-tour-feature {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+}
+
+.lumo-tour-feature h5 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lumo-tour-feature h5 .dashicons {
+    color: #475569;
+    font-size: 16px;
+}
+
+.lumo-tour-feature p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Footer Navigation */
+.lumo-tour-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f8fafc;
+}
+
+.lumo-tour-progress {
+    display: flex;
+    gap: 6px;
+}
+
+.lumo-tour-progress-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    transition: all 0.2s;
+}
+
+.lumo-tour-progress-dot.active {
+    background: #334155;
+    width: 24px;
+    border-radius: 4px;
+}
+
+.lumo-tour-progress-dot.completed {
+    background: #22c55e;
+}
+
+.lumo-tour-nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.lumo-tour-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+    border: none;
+}
+
+.lumo-tour-btn-secondary {
+    background: white;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.lumo-tour-btn-secondary:hover {
+    background: #f1f5f9;
+}
+
+.lumo-tour-btn-primary {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: white;
+}
+
+.lumo-tour-btn-primary:hover {
+    box-shadow: 0 4px 12px rgba(30, 41, 59, 0.3);
+}
+
+/* Code Block */
+.lumo-tour-code {
+    background: #1e293b;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    overflow-x: auto;
+}
+
+.lumo-tour-code code {
+    color: #e2e8f0;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .lumo-tour-body {
+        flex-direction: column;
+    }
+    
+    .lumo-tour-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+        max-height: 150px;
+    }
+    
+    .lumo-tour-nav {
+        display: flex;
+        overflow-x: auto;
+        padding: 8px;
+        gap: 4px;
+    }
+    
+    .lumo-tour-nav-item {
+        white-space: nowrap;
+        padding: 8px 12px;
+        margin-bottom: 0;
+    }
+    
+    .lumo-tour-content {
+        padding: 16px;
+    }
+    
+    .lumo-tour-modal {
+        max-height: 95vh;
+    }
+}

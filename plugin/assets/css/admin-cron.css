@@ -1,0 +1,202 @@
+.lumo-cron-comparison {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+.lumo-cron-comparison .lumo-alert {
+    margin: 0;
+    padding: 12px;
+}
+.lumo-cron-comparison .lumo-alert h4 {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+}
+.lumo-cron-comparison .lumo-alert ul {
+    margin: 0;
+    padding-left: 16px;
+}
+.lumo-cron-comparison .lumo-alert li {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+.lumo-input-group {
+    display: flex;
+    gap: 8px;
+}
+.lumo-input-group .lumo-form-input {
+    flex: 1;
+}
+.lumo-font-mono {
+    font-family: monospace !important;
+    font-size: 11px !important;
+}
+.lumo-card-body-no-padding {
+    padding: 0 !important;
+}
+.lumo-inner-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--lumo-neutral-200);
+    background: var(--lumo-neutral-50);
+}
+.lumo-inner-tab {
+    padding: 12px 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--lumo-neutral-600);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+}
+.lumo-inner-tab:hover {
+    color: var(--lumo-primary-600);
+    background: var(--lumo-neutral-100);
+}
+.lumo-inner-tab.active {
+    color: var(--lumo-primary-600);
+    border-bottom-color: var(--lumo-primary-500);
+    background: white;
+}
+.lumo-inner-tab .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+.lumo-inner-tab-content {
+    display: none;
+    padding: 20px;
+}
+.lumo-inner-tab-content.active {
+    display: block;
+}
+.lumo-steps-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+.lumo-steps-list li {
+    position: relative;
+    padding: 12px 0 12px 44px;
+    border-bottom: 1px solid var(--lumo-neutral-200);
+    counter-increment: step;
+}
+.lumo-steps-list li:last-child {
+    border-bottom: none;
+}
+.lumo-steps-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 28px;
+    height: 28px;
+    background: var(--lumo-primary-500);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 12px;
+}
+.lumo-steps-list li strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--lumo-neutral-800);
+    font-size: 13px;
+}
+.lumo-steps-list li p {
+    margin: 0;
+    color: var(--lumo-neutral-600);
+    font-size: 12px;
+}
+.lumo-steps-list li code {
+    background: var(--lumo-neutral-100);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+.lumo-steps-list .lumo-input-group {
+    margin-top: 8px;
+}
+.lumo-cron-timing {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+.lumo-cron-timing div {
+    flex: 1;
+    text-align: center;
+}
+.lumo-cron-timing label {
+    display: block;
+    font-size: 10px;
+    color: var(--lumo-neutral-500);
+    margin-bottom: 2px;
+}
+.lumo-cron-timing input {
+    width: 100%;
+    padding: 6px;
+    text-align: center;
+    border: 1px solid var(--lumo-neutral-300);
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    background: var(--lumo-neutral-50);
+}
+.lumo-two-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+}
+.lumo-faq-compact > div {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--lumo-neutral-200);
+}
+.lumo-faq-compact > div:last-child {
+    border-bottom: none;
+}
+.lumo-faq-compact strong {
+    font-size: 13px;
+    color: var(--lumo-neutral-800);
+}
+.lumo-faq-compact p {
+    margin: 4px 0 0 0;
+    font-size: 12px;
+    color: var(--lumo-neutral-600);
+}
+.lumo-external-services {
+    padding: 16px;
+}
+.lumo-external-services p {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    color: var(--lumo-neutral-700);
+}
+.lumo-external-services ul {
+    margin: 0 0 12px 0;
+    padding-left: 20px;
+}
+.lumo-external-services li {
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--lumo-neutral-600);
+}
+.lumo-mt-16 {
+    margin-top: 16px;
+}
+.lumo-text-success {
+    color: var(--lumo-success-600);
+}
+@keyframes lumo-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.lumo-spinning {
+    animation: lumo-spin 1s linear infinite;
+}

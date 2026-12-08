@@ -1,0 +1,240 @@
+/**
+ * Re-translate Modal Styles
+ */
+
+.lumo-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.lumo-modal.is-open {
+    display: flex;
+}
+
+.lumo-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.lumo-modal-content {
+    position: relative;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 480px;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.lumo-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+    background: #f5f5f5;
+}
+
+.lumo-modal-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #23282d;
+}
+
+.lumo-modal-close {
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 20px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+}
+
+.lumo-modal-close:hover {
+    background: #ddd;
+    color: #23282d;
+}
+
+.lumo-modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.lumo-modal-post-title {
+    background: #f9f9f9;
+    padding: 10px 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 3px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.lumo-modal-post-title small {
+    color: #888;
+}
+
+.lumo-form-group {
+    margin-bottom: 16px;
+}
+
+.lumo-form-group > label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    font-size: 13px;
+    color: #23282d;
+}
+
+.lumo-language-options {
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 10px;
+    background: #fafafa;
+}
+
+.lumo-checkbox-all {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 8px;
+    font-size: 13px;
+}
+
+.lumo-checkbox-all input {
+    margin: 0;
+}
+
+.lumo-language-options hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 8px 0;
+}
+
+.lumo-language-list {
+    max-height: 180px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+}
+
+.lumo-lang-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.lumo-lang-item:hover {
+    border-color: #0073aa;
+    background: #f0f7fc;
+}
+
+.lumo-lang-item input {
+    margin: 0;
+}
+
+.lumo-lang-name {
+    flex: 1;
+}
+
+.lumo-lang-status {
+    font-size: 10px;
+    color: #999;
+}
+
+.lumo-lang-status.translated {
+    color: #46b450;
+}
+
+.lumo-language-list .loading,
+.lumo-language-list .error {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 15px;
+    color: #666;
+    font-size: 12px;
+}
+
+.lumo-language-list .error {
+    color: #dc3232;
+}
+
+.lumo-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid #ddd;
+    background: #f5f5f5;
+}
+
+.lumo-modal-progress {
+    padding: 25px 20px;
+    text-align: center;
+    display: none;
+}
+
+.lumo-modal-progress.is-visible {
+    display: block;
+}
+
+.lumo-is-hidden {
+    display: none !important;
+}
+
+.lumo-progress-bar {
+    height: 6px;
+    background: #e5e5e5;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.lumo-progress-fill {
+    height: 100%;
+    background: #0073aa;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.lumo-progress-text {
+    color: #666;
+    font-size: 13px;
+}
+
+/* Row action link */
+.lumo-retranslate-content {
+    color: #0073aa;
+}
+
+.lumo-retranslate-content:hover {
+    color: #006799;
+}

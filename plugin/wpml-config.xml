@@ -1,0 +1,29 @@
+<wpml-config>
+	<custom-fields>
+		<!-- Yoast SEO -->
+		<custom-field action="translate">_yoast_wpseo_title</custom-field>
+		<custom-field action="translate">_yoast_wpseo_metadesc</custom-field>
+		<custom-field action="translate">_yoast_wpseo_focuskw</custom-field>
+		<custom-field action="translate">_yoast_wpseo_bctitle</custom-field>
+		<custom-field action="translate">_yoast_wpseo_opengraph-title</custom-field>
+		<custom-field action="translate">_yoast_wpseo_opengraph-description</custom-field>
+		<custom-field action="translate">_yoast_wpseo_twitter-title</custom-field>
+		<custom-field action="translate">_yoast_wpseo_twitter-description</custom-field>
+		<!-- Rank Math -->
+		<custom-field action="translate">rank_math_title</custom-field>
+		<custom-field action="translate">rank_math_description</custom-field>
+		<custom-field action="translate">rank_math_focus_keyword</custom-field>
+		<custom-field action="translate">rank_math_facebook_title</custom-field>
+		<custom-field action="translate">rank_math_facebook_description</custom-field>
+		<custom-field action="translate">rank_math_twitter_title</custom-field>
+		<custom-field action="translate">rank_math_twitter_description</custom-field>
+		<!-- Lumo Rank Rocket -->
+		<custom-field action="translate">lrr_title</custom-field>
+		<custom-field action="translate">lrr_description</custom-field>
+		<custom-field action="translate">lrr_focus_keyword</custom-field>
+		<custom-field action="translate">lrr_facebook_title</custom-field>
+		<custom-field action="translate">lrr_facebook_description</custom-field>
+		<custom-field action="translate">lrr_twitter_title</custom-field>
+		<custom-field action="translate">lrr_twitter_description</custom-field>
+	</custom-fields>
+</wpml-config>
