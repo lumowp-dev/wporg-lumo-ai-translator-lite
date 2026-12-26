@@ -4,13 +4,15 @@ Tags: wpml, automatic-translation, openai, machine-translation, translation
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 3.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Translate WPML jobs with OpenAI. Background queue, chunking, resume after timeouts, and a full job log for every translation.
 
 == Description ==
+
+This plugin works on its own. When a compatible professional companion is active, it supplies splitting and reassembling translation content without starting a second interface.
 
 **Translate your entire WordPress site effortlessly, without paying for expensive translation credits.**
 
@@ -96,7 +98,7 @@ Content coming from WPML jobs keeps its HTML and builder markup, including Eleme
 
 = Can I run this alongside the full edition? =
 
-No. Both editions use the same database tables and the same WPML translator record, so only one may be active at a time. If the full edition is active, this edition stays idle and shows a notice instead of running a second queue.
+Yes. With the full edition 3.21.0 or later, keep this plugin active to handle content splitting and assembly. The full edition manages the translator and queue.
 
 = Why does this plugin create a WordPress user? =
 
@@ -115,6 +117,10 @@ No. It requires WordPress 6.0 or newer and sends translation requests to the Ope
 4. Cron Setup with copy-paste commands for cPanel and DirectAdmin.
 
 == Changelog ==
+
+= 3.21.0 - 2026-12-26 =
+* Avoid refreshing an unavailable translator cache during WPML setup.
+* Provide splitting and reassembling translation content to the compatible professional edition without loading a second interface.
 
 = 1.0.6 =
 * Prevent repeated menu icon style updates from triggering their own observer.

@@ -3,7 +3,7 @@
  * Plugin Name:       Auto AI Translator For WPML - Use Your Own API For Better Translation
  * Plugin URI:        https://lumowp.com/lumo-ai-translator/
  * Description:       Machine translation for WPML jobs. Sends your content to OpenAI, translates it in a background queue with chunking, retry and resume, then writes the result back into WPML. Requires the WPML plugin.
- * Version:           1.0.6
+ * Version:           3.21.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            LumoWP
@@ -45,26 +45,23 @@ function lumoaitr_lite_full_edition_active() {
     return false;
 }
 
-/**
- * Tell the administrator which edition is running the show.
- */
-function lumoaitr_lite_idle_notice() {
-    if (!current_user_can('activate_plugins')) {
-        return;
-    }
-
-    echo '<div class="notice notice-warning"><p>'
-        . esc_html__('Auto AI Translator For WPML is idle because the full edition of the plugin is active. Keep only one of them active.', 'lumo-ai-translator-lite')
-        . '</p></div>';
+if ( lumoaitr_lite_full_edition_active() ) {
+	require_once __DIR__ . '/includes/lumoaitr-core-v1.php';
+	return;
 }
 
-if (lumoaitr_lite_full_edition_active()) {
-    add_action('admin_notices', 'lumoaitr_lite_idle_notice');
-    return;
+// Do not send queued work to a different provider when the companion is disabled.
+if ( get_option( 'lumoaitr_provider_hold', false ) ) {
+	add_action( 'admin_notices', static function () {
+		if ( current_user_can( 'activate_plugins' ) ) {
+			echo '<div class="notice notice-warning"><p>' . esc_html__( 'Automatic processing is paused to protect the previous provider settings. Restore the companion plugin before resuming.', 'lumo-ai-translator-lite' ) . '</p></div>';
+		}
+	} );
+	return;
 }
 
-define('LUMO_AITR_LITE', '1.0.6');
-define('LUMO_AITR_LITE_VERSION', '1.0.6');
+define('LUMO_AITR_LITE', '3.21.0');
+define('LUMO_AITR_LITE_VERSION', '3.21.0');
 define('LUMO_AITR_LITE_FILE', __FILE__);
 define('LUMO_AITR_LITE_PATH', plugin_dir_path(__FILE__));
 define('LUMO_AITR_LITE_URL', plugin_dir_url(__FILE__));
@@ -873,6 +870,10 @@ WARNING: This translation will be published directly to a live WordPress plugin/
      * Register AI translator after activation or when explicitly requested.
      */
     public function maybe_register_wpml_translator_on_boot() {
+        global $sitepress;
+        if (is_object($sitepress) && is_callable(array($sitepress, 'is_setup_complete')) && !$sitepress->is_setup_complete()) {
+            return;
+        }
         if (!get_option('lumo_ai_translator_pending_wpml_registration')) {
             return;
         }
@@ -3449,7 +3450,13 @@ WARNING: This translation will be published directly to a live WordPress plugin/
         if (function_exists('wpml_tm_load_blog_translators')) {
             global $wpml_cache_factory;
             if ($wpml_cache_factory) {
-                $cache = $wpml_cache_factory->get('WPML_TM_Blog_Translators::get_raw_blog_translators');
+                // Translation Management defines this cache only after setup.
+                $cache = null;
+                try {
+                    $cache = $wpml_cache_factory->get('WPML_TM_Blog_Translators::get_raw_blog_translators');
+                } catch ( \InvalidArgumentException $exception ) {
+                    // There is no registered cache to invalidate during onboarding.
+                }
                 if ($cache) {
                     $cache->flush_group_cache();
                 }

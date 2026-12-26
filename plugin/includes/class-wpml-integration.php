@@ -122,8 +122,16 @@ class Lumo_AITR_Lite_WPML_Integration {
         if (function_exists('wpml_tm_load_blog_translators')) {
             global $wpml_cache_factory;
             if ($wpml_cache_factory) {
-                $cache = $wpml_cache_factory->get('WPML_TM_Blog_Translators::get_raw_blog_translators');
-                $cache->flush_group_cache();
+                // Translation Management defines this cache only after setup.
+                $cache = null;
+                try {
+                    $cache = $wpml_cache_factory->get('WPML_TM_Blog_Translators::get_raw_blog_translators');
+                } catch ( \InvalidArgumentException $exception ) {
+                    // There is no registered cache to invalidate during onboarding.
+                }
+                if ($cache) {
+                    $cache->flush_group_cache();
+                }
             }
         }
         
@@ -1122,7 +1130,13 @@ class Lumo_AITR_Lite_WPML_Integration {
         if (function_exists('wpml_tm_load_blog_translators')) {
             global $wpml_cache_factory;
             if ($wpml_cache_factory) {
-                $cache = $wpml_cache_factory->get('WPML_TM_Blog_Translators::get_raw_blog_translators');
+                // Translation Management defines this cache only after setup.
+                $cache = null;
+                try {
+                    $cache = $wpml_cache_factory->get('WPML_TM_Blog_Translators::get_raw_blog_translators');
+                } catch ( \InvalidArgumentException $exception ) {
+                    // There is no registered cache to invalidate during onboarding.
+                }
                 if ($cache) {
                     $cache->flush_group_cache();
                 }
