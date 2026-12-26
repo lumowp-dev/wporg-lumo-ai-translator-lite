@@ -2,6 +2,9 @@
 
 All notable changes are documented in this file.
 
+= 3.21.1 - 2026-12-27 =
+* Explain what the free core does with Lumo AI Translator and how to finish setup on the Plugins screen.
+
 = 3.21.0 - 2026-12-26 =
 * Provide splitting and reassembling translation content to the compatible professional edition without loading a second interface.
 

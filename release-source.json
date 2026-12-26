@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "plugin": "lumo-ai-translator-lite",
-  "version": "3.21.0",
-  "distribution_url": "https://downloads.wordpress.org/plugin/lumo-ai-translator-lite.3.21.0.zip",
-  "distribution_sha256": "a19fc943b656a98c41c105f0a7f1f6d128e1bdd5ca6034f2435bb0aabb5902ea",
+  "version": "3.21.1",
+  "distribution_url": "https://downloads.wordpress.org/plugin/lumo-ai-translator-lite.3.21.1.zip",
+  "distribution_sha256": "d470ce14a289b86f3a40d5d1ca0fdfc854fd40c1761256bf37168c9ba3ea5bc8",
   "source_directory": "plugin",
   "runtime_files": {
     "assets/css/admin-cron.css": "0e1b909ffe2b40f9562707605ba8e886e6694b0f82d90439c0df08580e0c5ef0",
@@ -31,7 +31,7 @@
     "assets/js/retranslate-title.js": "146e6704112a0c0814e93d12ba954574aa5a8a8c5a23abaf96c01c9e8afe360e",
     "assets/js/tour-guide.js": "8b66a350ea7cd3213fe6535f37bc6152d2f5d4342f8f289a0801f1c1bd36b0c7",
     "assets/js/wpml-translators-button.js": "976be308920fd1e9de2e10e69f37885500d7e8197aec87a27756cf9789c50680",
-    "changelog.txt": "e01b2beb75293926ef3d3e2892d0e76110f85880c74c9a36bde887b5d9d3b6ab",
+    "changelog.txt": "a69cae7b151337121c93677e8e0f59a932ff79e463391198af977206db420884",
     "includes/admin-page-modern.php": "4c78a9ddc9e47f96d393b8ba5fc20ffdc435c192a89d1024a2c5b56dc2b6fb01",
     "includes/admin-tab-cron-setup.php": "7a50a680193913026c3e83e0ad3a6adad89c9a5625d1bf44e4bde84935894f59",
     "includes/admin-tab-dashboard.php": "7271fb72944095f2b4ea3895096312f97100964a8b32af5b4f5e593ae2fdf23e",
@@ -49,17 +49,17 @@
     "includes/class-retranslate-title.php": "39999706dbfcccd947ea61db8b0f3e53d56ca3f53157f55420129ecf6a5e5516",
     "includes/class-wpml-integration.php": "1151383b0c57eef566f90409b7da9140e6e907aa5d2c3c18ae51a3e776809513",
     "includes/lumo-wp-menu.php": "86adfb0e4da2a394f9c43c620bb8a25f41eaa6c7aaaffec54739d85d4f034f9f",
-    "includes/lumoaitr-core-v1.php": "cfadf146eecf9a3c8dfdc033e9016dfb00921e00d9a7ff4116dcab6e778759a9",
+    "includes/lumoaitr-core-v1.php": "18197ae3b23420c0a8479d04f451a3e159d39b8b89335a15bc49a0731d5c2f60",
     "includes/queue-status-content.php": "c8ef25eaeb1ff90729f263881b6813fd30bd56b42598a8b1d83c404840b3738b",
     "includes/tour-guide-modal.php": "05e5fc6a818f7fa781ba9151d01479fdcf5c800e65d12f8fae3b5a627f938594",
     "includes/upgrade-card.php": "1dd8d2342da078cd7288ebe6a31415e835cfb4e9158f2ec118db952b7eba29d4",
     "includes/welcome-page.php": "b2ed9c860d5b256cce6ba1e6076d31a16eeb6c86993482a6d0fd7b2bee2235f6",
     "languages/index.php": "bd48c24ce4500e60d2524571756787283f0d3fbfa50b116331309c09773f0cd1",
-    "lumo-ai-translator-lite.php": "c8d7f3020c55576710404b9c615f40bb9b60126af10c47efc5138aebba073640",
-    "readme.txt": "97a1cfaf8cd5effb031be0c1b6ab46309ed37f4a2a9fb3f42f5b4186a23bbac4",
+    "lumo-ai-translator-lite.php": "cd1653c1384a53b91f53d0a297501cb34a8fb6015d56759c91461e4e7e9a14e4",
+    "readme.txt": "fe4fc873a7d726398970b3503fb160d34d852e3888c056604eb95a38f0f8d34c",
     "wpml-config.xml": "ba69e0ffb1f42901ad5e9da138f7e8d2290a34698557b0a38a87471ab74ab5c0"
   },
   "runtime_modified": false,
   "license": "GPL-2.0-or-later",
-  "svn_revision": 3894155
+  "svn_revision": 3894340
 }

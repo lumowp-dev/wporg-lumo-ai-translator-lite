@@ -4,7 +4,7 @@ Tags: wpml, automatic-translation, openai, machine-translation, translation
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.21.0
+Stable tag: 3.21.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,10 @@ Ready to scale your global reach?
 
 == Frequently Asked Questions ==
 
+= Why does Lumo AI Translator ask me to set up the free core? =
+
+The free core is this plugin, Auto AI Translator for WPML. It splits longer texts and puts the translated parts back together. You still manage jobs and provider settings in the full edition. In Plugins, follow the setup notice to install, activate or update it. Keep both plugins active. You only need one settings screen.
+
 = Do I need WPML? =
 
 Yes. This plugin is a translation service for WPML and does not translate anything on its own. Without WPML Multilingual CMS and WPML Translation Management it stays idle.
@@ -117,6 +121,9 @@ No. It requires WordPress 6.0 or newer and sends translation requests to the Ope
 4. Cron Setup with copy-paste commands for cPanel and DirectAdmin.
 
 == Changelog ==
+
+= 3.21.1 - 2026-12-27 =
+* Explain what the free core does with Lumo AI Translator and how to finish setup on the Plugins screen.
 
 = 3.21.0 - 2026-12-26 =
 * Avoid refreshing an unavailable translator cache during WPML setup.

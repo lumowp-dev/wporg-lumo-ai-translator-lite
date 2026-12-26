@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Auto AI Translator For WPML - Use Your Own API For Better Translation
  * Plugin URI:        https://lumowp.com/lumo-ai-translator/
- * Description:       Machine translation for WPML jobs. Sends your content to OpenAI, translates it in a background queue with chunking, retry and resume, then writes the result back into WPML. Requires the WPML plugin.
- * Version:           3.21.0
+ * Description:       Translate WPML jobs with OpenAI. When paired with Lumo AI Translator, this plugin splits and rejoins content while the full edition manages translation.
+ * Version:           3.21.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            LumoWP
@@ -60,8 +60,8 @@ if ( get_option( 'lumoaitr_provider_hold', false ) ) {
 	return;
 }
 
-define('LUMO_AITR_LITE', '3.21.0');
-define('LUMO_AITR_LITE_VERSION', '3.21.0');
+define('LUMO_AITR_LITE', '3.21.1');
+define('LUMO_AITR_LITE_VERSION', '3.21.1');
 define('LUMO_AITR_LITE_FILE', __FILE__);
 define('LUMO_AITR_LITE_PATH', plugin_dir_path(__FILE__));
 define('LUMO_AITR_LITE_URL', plugin_dir_url(__FILE__));

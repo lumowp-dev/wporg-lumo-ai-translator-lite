@@ -25,7 +25,7 @@ For a manual source installation, copy the contents of this repository's `plugin
 
 ## Source and contributions
 
-The `plugin/` directory matches the public WordPress.org distribution for version 3.21.0. See [release-source.json](release-source.json) for the package checksum and per-file manifest. WordPress.org remains the installation and update channel; GitHub contains the corresponding public source.
+The `plugin/` directory matches the public WordPress.org distribution for version 3.21.1. See [release-source.json](release-source.json) for the package checksum and per-file manifest. WordPress.org remains the installation and update channel; GitHub contains the corresponding public source.
 
 For a bug report, include the plugin, WordPress and PHP versions, relevant dependencies and clear reproduction steps. Remove API keys, customer records and other private data. Pull requests are welcome; a merge here does not automatically publish an update to WordPress.org.
 

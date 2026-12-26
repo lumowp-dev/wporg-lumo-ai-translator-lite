@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 final class CoreV1 {
 	public const API = 1;
-	public const VERSION = '3.21.0';
+	public const VERSION = '3.21.1';
 	public static function healthy() {
 		return class_exists( ContentSegments::class, false );
 	}
